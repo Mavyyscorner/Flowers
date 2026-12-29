@@ -97,17 +97,9 @@ function say(t){
   e.classList.remove('fade'); void e.offsetWidth; e.classList.add('fade');
 }
 list.forEach((f,i) => $('f'+i).onclick = () => say(f[3]));
-// Spotify bar, starts when she opens the surprise
-let player, wantPlay = false;
-window.onSpotifyIframeApiReady = api => {
-  api.createController($('slot'), {uri:'spotify:track:4rG3h1QwgjSSWz8EIjCFrm', height:80, width:'100%'}, c => {
-    player = c;
-    c.addListener('ready', () => { if(wantPlay) c.play(); });
-  });
-};
+// full song, starts when she opens the surprise
 function music(){
-  wantPlay = true;
-  if(player) player.play();
+  $('slot').innerHTML = '<iframe title="Araw-Araw by Ben&Ben" src="https://www.youtube.com/embed/XVhEm62Uqog?autoplay=1&playsinline=1" width="100%" height="200" style="border:0;border-radius:14px" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
 }
 const sweet = ['Watered. They look happier now, just like me when you message.','I hope you’re drinking water too, Erica.','Still blooming. So is my interest in your stories.','Thank you for taking care of them. Take care of you too.'];
 let w = 0;
@@ -152,6 +144,6 @@ $('go').onclick = () => {
   }
 };
 </script>
-<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
 </body>
 </html>
+
